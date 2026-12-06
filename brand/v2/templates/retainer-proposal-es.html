@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta de Servicios · [Nombre del Cliente] · RiftWorks (RW-P-2026-000)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bone: #EDE9E3;
+      --paper: #FBFAF7;
+      --basalt: #1A1A18;
+      --basalt-deep: #121210;
+      --oxide: #D9410F;
+      --oxide-deep: #8F2A06;
+      --ash: #6B675F;
+      --rule: #D6D0C7;
+      --rule-soft: #E4DFD6;
+      --hair: #EFEAE3;
+      --positive: #15693F;
+      --info: #1B3A8F;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0;
+    }
+
+    @page {
+      size: letter;
+      margin: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bone);
+      color: var(--basalt);
+      font-family: 'Archivo', system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.52;
+      -webkit-font-smoothing: antialiased;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 0;
+    }
+
+    .page {
+      width: 8.5in;
+      height: 11in;
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 0.58in 0.68in 0.52in 0.68in;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .page:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    .page-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Typography helpers */
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--oxide-deep);
+    }
+
+    .eyebrow-muted {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--basalt);
+    }
+
+    .section-note {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+
+    h1 {
+      font-family: 'Archivo', sans-serif;
+      font-variation-settings: 'wdth' 112;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin: 0;
+      color: var(--basalt);
+    }
+
+    h2 {
+      font-family: 'Archivo', sans-serif;
+      font-variation-settings: 'wdth' 108;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--basalt);
+    }
+
+    h3 {
+      font-family: 'Archivo', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--basalt);
+    }
+
+    p {
+      margin: 0;
+      color: var(--basalt);
+    }
+
+    .muted {
+      color: var(--ash);
+    }
+
+    /* Headers */
+    .header-cover {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--basalt);
+      padding-bottom: 14px;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--basalt);
+      padding-bottom: 10px;
+    }
+
+    .doc-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      line-height: 1.6;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ash);
+      text-align: right;
+    }
+
+    .doc-meta strong {
+      color: var(--basalt);
+      font-weight: 600;
+    }
+
+    /* Cover hero */
+    .hero-block {
+      border-left: 3px solid var(--oxide);
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-lead {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--ash);
+      max-width: 96%;
+    }
+
+    /* Meta strip */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--rule);
+      background-color: var(--bone);
+    }
+
+    .meta-cell {
+      padding: 11px 13px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-cell:last-child {
+      border-right: none;
+    }
+
+    .meta-key {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+
+    .meta-val {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--basalt);
+      line-height: 1.3;
+    }
+
+    .meta-val.mono {
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .card {
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-bone {
+      background-color: var(--bone);
+      border: 1px solid var(--rule);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+
+    .card-accent {
+      border-top: 3px solid var(--oxide);
+    }
+
+    .card-left-accent {
+      border-left: 3px solid var(--oxide);
+    }
+
+    /* Tables */
+    table.rw-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.rw-table th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ash);
+      text-align: left;
+      padding: 8px 10px;
+      border-top: 1px solid var(--basalt);
+      border-bottom: 1px solid var(--basalt);
+      background-color: var(--bone);
+    }
+
+    table.rw-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+      line-height: 1.42;
+    }
+
+    table.rw-table tr:last-child td {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Status badges (word always present, color secondary) */
+    .status {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border: 1px solid var(--rule);
+      color: var(--basalt);
+      background-color: var(--paper);
+      white-space: nowrap;
+    }
+
+    .status-active {
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .status-priority {
+      border-color: var(--basalt);
+      color: var(--basalt);
+      background-color: var(--bone);
+    }
+
+    .status-recommended {
+      border-color: var(--basalt);
+      color: var(--paper);
+      background-color: var(--basalt);
+    }
+
+    .status-info {
+      border-color: var(--info);
+      color: var(--info);
+    }
+
+    /* Compact page utility for dense sheets */
+    .page-compact .page-body {
+      gap: 14px;
+    }
+
+    .page-compact .section-head {
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+    }
+
+    .page-compact .grid-2 {
+      gap: 10px;
+    }
+
+    .page-compact .card {
+      padding: 11px 14px;
+      gap: 4px;
+    }
+
+    .page-compact .grid-4 .card {
+      padding: 10px 12px;
+      gap: 4px;
+    }
+
+    .page-compact table.rw-table th {
+      padding: 6px 9px;
+    }
+
+    .page-compact table.rw-table td {
+      padding: 6.5px 9px;
+      font-size: 12px;
+      line-height: 1.38;
+    }
+
+    .page-compact .roadmap-period {
+      padding: 10px 13px;
+    }
+
+    .page-compact .roadmap-content {
+      padding: 10px 14px;
+      gap: 4px;
+    }
+
+    .page-compact .bullet-list {
+      font-size: 11.8px;
+      line-height: 1.4;
+      gap: 2px;
+    }
+
+    .page-compact .card-bone {
+      padding: 10px 14px;
+      gap: 4px;
+    }
+
+    /* Roadmap */
+    .roadmap-row {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      border: 1px solid var(--rule);
+      background-color: var(--paper);
+    }
+
+    .roadmap-row + .roadmap-row {
+      border-top: none;
+    }
+
+    .roadmap-period {
+      background-color: var(--bone);
+      border-right: 1px solid var(--rule);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .roadmap-content {
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12.5px;
+      color: var(--basalt);
+    }
+
+    .bullet-list li::marker {
+      color: var(--ash);
+    }
+
+    /* Pricing cards */
+    .plan-card {
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 15px 15px 14px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .plan-card.recommended {
+      border-color: var(--basalt);
+      border-top: 3px solid var(--oxide);
+      background-color: var(--bone);
+    }
+
+    .plan-top {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .plan-tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 18px;
+    }
+
+    .plan-price-wrap {
+      border-top: 1px solid var(--rule-soft);
+      border-bottom: 1px solid var(--rule-soft);
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .plan-price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--basalt);
+      line-height: 1.1;
+    }
+
+    .plan-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+
+    .plan-specs {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.38;
+    }
+
+    .plan-specs li {
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .plan-specs li::before {
+      content: "/";
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--ash);
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    /* Policy items */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+    }
+
+    .policy-item {
+      border-top: 1px solid var(--rule-soft);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .policy-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--basalt);
+    }
+
+    .policy-text {
+      font-size: 11.8px;
+      line-height: 1.45;
+      color: var(--ash);
+    }
+
+    /* Acceptance & Signatures */
+    .plan-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .selector-box {
+      border: 1px solid var(--rule);
+      background-color: var(--paper);
+      padding: 12px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .checkbox-square {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid var(--basalt);
+      flex-shrink: 0;
+      margin-top: 2px;
+      background-color: var(--paper);
+    }
+
+    .sig-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 6px;
+    }
+
+    .sig-box {
+      border: 1px solid var(--rule);
+      background-color: var(--bone);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 148px;
+    }
+
+    .sig-line {
+      border-top: 1px solid var(--basalt);
+      padding-top: 7px;
+      margin-top: 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--rule);
+      padding-top: 10px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media print {
+      body {
+        background-color: var(--paper);
+        padding: 0;
+        gap: 0;
+      }
+
+      .page {
+        border: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PÁGINA 1: PORTADA Y RESUMEN EJECUTIVO ==================== -->
+  <section class="page">
+    <div class="page-body">
+      <header class="header-cover">
+        <div>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="168" height="36" role="img" aria-label="RiftWorks">
+            <path d="M6 6 H26 V32 H21 V58 H6 Z" fill="#1A1A18"></path>
+            <path d="M43 6 H58 V58 H38 V32 H43 Z" fill="#1A1A18"></path>
+            <text x="84" y="45" font-family="Archivo, system-ui, sans-serif" font-size="42" font-weight="600" letter-spacing="-1.5" fill="#1A1A18">RiftWorks</text>
+          </svg>
+        </div>
+        <div class="doc-meta">
+          <div><strong>RW-P-2026-000</strong></div>
+          <div>EMITIDA · 00 · 00 · 2026</div>
+          <div>VIGENCIA · 15 DÍAS</div>
+        </div>
+      </header>
+
+      <div class="hero-block">
+        <div class="eyebrow">PROPUESTA ECONÓMICA · DESARROLLO CONTINUO</div>
+        <h1>Equipo tecnológico continuo para [Nombre del Cliente o Grupo]</h1>
+        <p class="hero-lead">
+          Habilitamos capacidad mensual dedicada de ingeniería de software, automatización con inteligencia artificial, soporte evolutivo y asesoría técnica para las operaciones cubiertas en este acuerdo.
+        </p>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-cell">
+          <span class="meta-key">CLIENTE</span>
+          <span class="meta-val">[Nombre del Cliente]</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-key">REPRESENTANTE</span>
+          <span class="meta-val">[Representante RiftWorks]</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-key">MODALIDAD</span>
+          <span class="meta-val">Fee mensual · 6 meses</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-key">VÁLIDA HASTA</span>
+          <span class="meta-val mono">00 · 00 · 2026</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <span class="section-label">01 · RESUMEN EJECUTIVO</span>
+          <span class="section-note">CONTEXTO Y PROPUESTA DE VALOR</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13.2px;">
+          <p>
+            Proponemos un esquema de desarrollo continuo diseñado para respaldar de forma centralizada la operación tecnológica de <strong>[Nombre del Cliente o Grupo]</strong>, integrando mantenimiento y nuevas iniciativas bajo una sola coordinación.
+          </p>
+          <p>
+            En lugar de contratar y gestionar proveedores aislados para cada necesidad, el cliente dispone de una bolsa mensual de horas compartida y predecible. Cada iniciativa inicia con levantamiento de requerimientos, definición de alcance y estimación aprobada antes de ejecutarse, con reporte mensual transparente por unidad o proyecto.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <span class="section-label">02 · UNIDADES O EMPRESAS CUBIERTAS</span>
+          <span class="section-note">OPERACIONES BAJO UN MISMO EQUIPO</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-num">01 · [SECTOR O UNIDAD]</span>
+            <h3>[Empresa o Unidad 01]</h3>
+            <p class="muted" style="font-size: 12.2px;">Descripción breve del enfoque tecnológico: presencia web, canales digitales, automatización o herramientas operativas.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">02 · [SECTOR O UNIDAD]</span>
+            <h3>[Empresa o Unidad 02]</h3>
+            <p class="muted" style="font-size: 12.2px;">Descripción breve del enfoque tecnológico: sitio web, automatización comercial y soluciones a medida.</p>
+          </div>
+          <div class="card-bone">
+            <span class="card-num">03 · [OPERACIÓN PRIORITARIA]</span>
+            <h3>[Empresa o Unidad 03]</h3>
+            <p class="muted" style="font-size: 12.2px;">Continuidad de soporte y operación actual, sistemas administrativos o evolución de plataformas web y móviles.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">04 · [SECTOR O UNIDAD]</span>
+            <h3>[Empresa o Unidad 04]</h3>
+            <p class="muted" style="font-size: 12.2px;">Presencia institucional, atención automatizada a clientes y asesoría en herramientas, proveedores y compras.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>WEARERIFTWORKS.COM</span>
+      <span>RW-P-2026-000 · CONFIDENCIAL</span>
+      <span class="footer-right">
+        <span>01 / 05</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="13" height="13" aria-hidden="true">
+          <path d="M6 6 H26 V32 H21 V58 H6 Z" fill="#1A1A18"></path>
+          <path d="M43 6 H58 V58 H38 V32 H43 Z" fill="#1A1A18"></path>
+        </svg>
+      </span>
+    </footer>
+  </section>
+
+  <!-- ==================== PÁGINA 2: ALCANCE E INICIATIVAS PRIORITARIAS ==================== -->
+  <section class="page page-compact">
+    <div class="page-body">
+      <header class="header-inner">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="126" height="27" role="img" aria-label="RiftWorks">
+          <path d="M6 6 H26 V32 H21 V58 H6 Z" fill="#1A1A18"></path>
+          <path d="M43 6 H58 V58 H38 V32 H43 Z" fill="#1A1A18"></path>
+          <text x="84" y="45" font-family="Archivo, system-ui, sans-serif" font-size="42" font-weight="600" letter-spacing="-1.5" fill="#1A1A18">RiftWorks</text>
+        </svg>
+        <div class="doc-meta">
+          <strong>RW-P-2026-000</strong> · ALCANCE DE SERVICIOS
+        </div>
+      </header>
+
+      <div>
+        <div class="section-head">
+          <span class="section-label">03 · PILARES DE SERVICIO</span>
+          <span class="section-note">CAPACIDADES INCLUIDAS EN LA BOLSA</span>
+        </div>
+        <div class="grid-2">
+          <div class="card card-left-accent">
+            <span class="card-num">PILAR 01</span>
+            <h3>Aplicaciones web y móviles</h3>
+            <p class="muted" style="font-size: 12.2px;">
+              Diseño y desarrollo de aplicaciones web y móviles a medida (iOS y Android), modernización de plataformas existentes, paneles internos y soporte evolutivo.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-num">PILAR 02</span>
+            <h3>Diseño y desarrollo web</h3>
+            <p class="muted" style="font-size: 12.2px;">
+              Sitios corporativos, catálogos digitales, páginas de captación, optimización móvil y mantenimiento continuo para las marcas del grupo.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-num">PILAR 03</span>
+            <h3>Agentes de IA y automatización</h3>
+            <p class="muted" style="font-size: 12.2px;">
+              Implementación de agentes de inteligencia artificial por WhatsApp conectados a los sistemas y reglas del negocio, más flujos de automatización comercial y de marketing.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-num">PILAR 04</span>
+            <h3>Sistemas y asesoría tecnológica</h3>
+            <p class="muted" style="font-size: 12.2px;">
+              Desarrollo de soluciones administrativas o contables, integraciones entre plataformas, sesiones de seguimiento y evaluación técnica de proveedores y compras.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <span class="section-label">04 · INICIATIVAS PRIORITARIAS IDENTIFICADAS</span>
+          <span class="section-note">BACKLOG INICIAL</span>
+        </div>
+        <p class="muted" style="font-size: 12px; margin-bottom: 8px;">
+          La siguiente tabla consolida las necesidades iniciales identificadas. Cada proyecto pasa por levantamiento y aprobación de estimación antes de iniciar construcción.
+        </p>
+        <table class="rw-table">
+          <thead>
+            <tr>
+              <th style="width: 30%;">INICIATIVA</th>
+              <th style="width: 18%;">UNIDAD</th>
+              <th style="width: 37%;">ENFOQUE PRINCIPAL</th>
+              <th style="width: 15%;">ESTADO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Soporte y seguimiento operativo</strong></td>
+              <td class="mono" style="font-size: 10.5px;">[UNIDAD 03]</td>
+              <td>Estabilidad de plataformas actuales y sesiones periódicas de seguimiento técnico (~00 hrs/mes estimadas).</td>
+              <td><span class="status status-active">ACTIVO</span></td>
+            </tr>
+            <tr>
+              <td><strong>Sitios web corporativos</strong></td>
+              <td class="mono" style="font-size: 10.5px;">GRUPO</td>
+              <td>Presencia digital profesional, adaptable a móvil y lista para conversión en cada marca.</td>
+              <td><span class="status status-priority">PRIORIDAD</span></td>
+            </tr>
+            <tr>
+              <td><strong>Agentes de IA por WhatsApp</strong></td>
+              <td class="mono" style="font-size: 10.5px;">GRUPO</td>
+              <td>Atención automatizada a clientes conectada a catálogos, horarios, pedidos o sistemas internos.</td>
+              <td><span class="status status-priority">PRIORIDAD</span></td>
+            </tr>
+            <tr>
+              <td><strong>Automatización de marketing con IA</strong></td>
+              <td class="mono" style="font-size: 10.5px;">GRUPO</td>
+              <td>Flujos automatizados de seguimiento, reactivación de clientes y apoyo a campañas comerciales.</td>
+              <td><span class="status status-info">PLANIFICADO</span></td>
+            </tr>
+            <tr>
+              <td><strong>[Sistema empresarial a medida]</strong></td>
+              <td class="mono" style="font-size: 10.5px;">[UNIDAD 03]</td>
+              <td>Levantamiento funcional, arquitectura y construcción modular adaptada a la operación del negocio.</td>
+              <td><span class="status">ESTRUCTURAL</span></td>
+            </tr>
+            <tr>
+              <td><strong>[Renovación de plataforma]</strong></td>
+              <td class="mono" style="font-size: 10.5px;">[UNIDAD 03]</td>
+              <td>Rediseño técnico y funcional progresivo para escalar la experiencia de usuarios y operación interna.</td>
+              <td><span class="status">ESTRUCTURAL</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>WEARERIFTWORKS.COM</span>
+      <span>RW-P-2026-000 · CONFIDENCIAL</span>
+      <span class="footer-right">
+        <span>02 / 05</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="13" height="13" aria-hidden="true">
+          <path d="M6 6 H26 V32 H21 V58 H6 Z" fill="#1A1A18"></path>
+          <path d="M43 6 H58 V58 H38 V32 H43 Z" fill="#1A1A18"></path>
+        </svg>
+      </span>
+    </footer>
+  </section>
+
+  <!-- ==================== PÁGINA 3: METODOLOGÍA Y HOJA DE RUTA ==================== -->
+  <section class="page page-compact">
+    <div class="page-body">
+      <header class="header-inner">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="126" height="27" role="img" aria-label="RiftWorks">
+          <path d="M6 6 H26 V32 H21 V58 H6 Z" fill="#1A1A18"></path>
+          <path d="M43 6 H58 V58 H38 V32 H43 Z" fill="#1A1A18"></path>
+          <text x="84" y="45" font-family="Archivo, system-ui, sans-serif" font-size="42" font-weight="600" letter-spacing="-1.5" fill="#1A1A18">RiftWorks</text>
+        </svg>
+        <div class="doc-meta">
+          <strong>RW-P-2026-000</strong> · METODOLOGÍA Y HOJA DE RUTA
+        </div>
+      </header>
+
+      <div>
+        <div class="section-head">
+          <span class="section-label">05 · FORMA DE TRABAJO</span>
+          <span class="section-note">GOBERNANZA DEL RETAINER</span>
+        </div>
+        <div class="grid-4">
+          <div class="card card-accent">
+            <span class="card-num">FASE 01</span>
+            <h3>Levantamiento</h3>
+            <p class="muted" style="font-size: 11.8px;">
+              Reuniones con el cliente y encargados de cada unidad para documentar requerimientos, flujos y criterios de éxito.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-num">FASE 02</span>
+            <h3>Alcance y estimación</h3>
+            <p class="muted" style="font-size: 11.8px;">
+              Entregamos ficha de proyecto con alcance cerrado, esfuerzo en horas y cronograma para aprobación previa.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-num">FASE 03</span>
+            <h3>Cola única</h3>
+            <p class="muted" style="font-size: 11.8px;">
+              Todas las unidades comparten la capacidad contratada; el cliente define el orden de prioridad en cada ciclo mensual.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-num">FASE 04</span>
+            <h3>Entrega y reporte</h3>
+            <p class="muted" style="font-size: 11.8px;">
+              Avances incrementales con QA, estados claros (EN CURSO, ENTREGADO, PENDIENTE) y reporte mensual por unidad.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <span class="section-label">06 · HOJA DE RUTA REFERENCIAL (6 MESES)</span>
+          <span class="section-note">SECUENCIA SUGERIDA POR IMPACTO</span>
+        </div>
+        <p class="muted" style="font-size: 12px; margin-bottom: 8px;">
+          Esta secuencia combina entregas de impacto rápido en los primeros meses con la construcción ordenada de proyectos estructurales. Los plazos exactos se fijan tras el levantamiento del mes 1.
+        </p>
+
+        <div>
+          <div class="roadmap-row">
+            <div class="roadmap-period">
+              <span class="eyebrow-muted">OLEADA 01</span>
+              <strong class="mono" style="font-size: 12px;">MES 01</strong>
+              <span class="muted" style="font-size: 11px;">Diagnóstico y base</span>
+            </div>
+            <div class="roadmap-content">
+              <h3>Alineación inicial y victorias rápidas</h3>
+              <ul class="bullet-list">
+                <li>Integración del soporte operativo vigente al esquema unificado del retainer.</li>
+                <li>Levantamiento integral de requerimientos de las unidades cubiertas y backlog priorizado.</li>
+                <li>Inicio de los primeros entregables web y diseño del primer flujo de automatización o agente IA.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="roadmap-row">
+            <div class="roadmap-period">
+              <span class="eyebrow-muted">OLEADA 02</span>
+              <strong class="mono" style="font-size: 12px;">MESES 02 – 03</strong>
+              <span class="muted" style="font-size: 11px;">Automatización y diseño</span>
+            </div>
+            <div class="roadmap-content">
+              <h3>Despliegue de automatizaciones y arquitectura</h3>
+              <ul class="bullet-list">
+                <li>Puesta en marcha de agentes de IA conectados a las reglas y sistemas del negocio.</li>
+                <li>Implementación de automatización comercial y cierre de sitios web prioritarios.</li>
+                <li>Arquitectura y plan modular para los proyectos estructurales de mayor complejidad.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="roadmap-row">
+            <div class="roadmap-period">
+              <span class="eyebrow-muted">OLEADA 03</span>
+              <strong class="mono" style="font-size: 12px;">MESES 04 – 06</strong>
+              <span class="muted" style="font-size: 11px;">Proyectos estructurales</span>
+            </div>
+            <div class="roadmap-content">
+              <h3>Desarrollo iterativo y consolidación</h3>
+              <ul class="bullet-list">
+                <li>Construcción por etapas de sistemas empresariales con entregas verificables cada mes.</li>
+                <li>Renovación progresiva de plataformas existentes sin interrumpir la operación diaria.</li>
+                <li>Optimización continua, soporte evolutivo e integraciones entre las unidades del grupo.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-bone">
+        <span class="card-num">VISIBILIDAD Y CONTROL</span>
+        <p style="font-size: 12.2px;">
+          Al cierre de cada mes entregamos un <strong>reporte ejecutivo de horas y avance desglosado por unidad o empresa</strong>, lo que permite medir el retorno por área y facilitar la distribución interna del presupuesto.
+        </p>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>WEARERIFTWORKS.COM</span>
+      <span>RW-P-2026-000 · CONFIDENCIAL</span>
+      <span class="footer-right">
+        <span>03 / 05</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="13" height="13" aria-hidden="true">
+          <path d="M6 6 H26 V32 H21 V58 H6 Z" fill="#1A1A18"></path>
+          <path d="M43 6 H58 V58 H38 V32 H43 Z" fill="#1A1A18"></path>
+        </svg>
+      </span>
+    </footer>
+  </section>
+
+  <!-- ==================== PÁGINA 4: PROPUESTA ECONÓMICA Y POLÍTICA DE HORAS ==================== -->
+  <section class="page">
+    <div class="page-body" style="gap: 16px;">
+      <header class="header-inner">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="126" height="27" role="img" aria-label="RiftWorks">
+          <path d="M6 6 H26 V32 H21 V58 H6 Z" fill="#1A1A18"></path>
+          <path d="M43 6 H58 V58 H38 V32 H43 Z" fill="#1A1A18"></path>
+          <text x="84" y="45" font-family="Archivo, system-ui, sans-serif" font-size="42" font-weight="600" letter-spacing="-1.5" fill="#1A1A18">RiftWorks</text>
+        </svg>
+        <div class="doc-meta">
+          <strong>RW-P-2026-000</strong> · INVERSIÓN Y CONDICIONES
+        </div>
+      </header>
+
+      <div>
+        <div class="section-head">
+          <span class="section-label">07 · MODALIDADES MENSUALES</span>
+          <span class="section-note">COMPROMISO INICIAL DE 6 MESES</span>
+        </div>
+        <p class="muted" style="font-size: 12.2px; margin-bottom: 12px;">
+          Todas las modalidades integran soporte operativo, sesiones de seguimiento y capacidad mensual de desarrollo para las unidades cubiertas. Tarifas preferenciales por compromiso inicial de 6 meses.
+        </p>
+
+        <div class="grid-3">
+          <!-- Plan Base -->
+          <div class="plan-card">
+            <div class="plan-top">
+              <div class="plan-tag-row">
+                <span class="eyebrow-muted">OPCIÓN 01</span>
+              </div>
+              <h3>Plan Base</h3>
+              <div class="plan-price-wrap">
+                <span class="plan-price">USD 0,000</span>
+                <span class="plan-sub">POR MES · 00 HORAS / MES</span>
+              </div>
+              <ul class="plan-specs">
+                <li><strong>Ref. por unidad:</strong> USD 000 / mes.</li>
+                <li>Soporte operativo incluido + horas dedicadas a evolución y mejoras nuevas.</li>
+                <li>1 recurso parcial asignado más dirección técnica.</li>
+                <li>1 frente de proyecto nuevo activo a la vez.</li>
+              </ul>
+            </div>
+            <div class="eyebrow-muted" style="border-top: 1px solid var(--hair); padding-top: 8px;">
+              AVANCE SECUENCIAL · RITMO CONTROLADO
+            </div>
+          </div>
+
+          <!-- Plan Crecimiento (Recomendado) -->
+          <div class="plan-card recommended">
+            <div class="plan-top">
+              <div class="plan-tag-row">
+                <span class="eyebrow-muted">OPCIÓN 02</span>
+                <span class="status status-recommended">RECOMENDADO</span>
+              </div>
+              <h3>Plan Crecimiento</h3>
+              <div class="plan-price-wrap">
+                <span class="plan-price">USD 0,000</span>
+                <span class="plan-sub">POR MES · 00 HORAS / MES</span>
+              </div>
+              <ul class="plan-specs">
+                <li><strong>Ref. por unidad:</strong> USD 000 / mes.</li>
+                <li>Soporte operativo incluido + capacidad sólida para desarrollo continuo.</li>
+                <li>2 recursos parciales asignados más dirección técnica.</li>
+                <li>Hasta 2 frentes en paralelo.</li>
+              </ul>
+            </div>
+            <div class="eyebrow-muted" style="color: var(--basalt); border-top: 1px solid var(--rule); padding-top: 8px;">
+              MEJOR BALANCE VELOCIDAD · INVERSIÓN
+            </div>
+          </div>
+
+          <!-- Plan Acelerado -->
+          <div class="plan-card">
+            <div class="plan-top">
+              <div class="plan-tag-row">
+                <span class="eyebrow-muted">OPCIÓN 03</span>
+              </div>
+              <h3>Plan Acelerado</h3>
+              <div class="plan-price-wrap">
+                <span class="plan-price">USD 0,000</span>
+                <span class="plan-sub">POR MES · 000 HORAS / MES</span>
+              </div>
+              <ul class="plan-specs">
+                <li><strong>Ref. por unidad:</strong> USD 000 / mes.</li>
+                <li>Soporte operativo incluido + alta capacidad de desarrollo simultáneo.</li>
+                <li>Hasta 3 recursos parciales más dirección técnica.</li>
+                <li>2 a 3 frentes en paralelo con entregas aceleradas.</li>
+              </ul>
+            </div>
+            <div class="eyebrow-muted" style="border-top: 1px solid var(--hair); padding-top: 8px;">
+              MÁXIMA CAPACIDAD · EJECUCIÓN PARALELA
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <span class="section-label">08 · POLÍTICA DE HORAS Y CONDICIONES COMERCIALES</span>
+          <span class="section-note">REGLAS OPERATIVAS Y FACTURACIÓN</span>
+        </div>
+
+        <div class="policy-grid">
+          <div class="policy-item">
+            <span class="policy-title">01 · CONSUMO Y EVOLUCIÓN DEL SOPORTE</span>
+            <p class="policy-text">
+              La bolsa cubre levantamiento, arquitectura, diseño, desarrollo, IA, integraciones, QA, despliegue, sesiones de seguimiento y el soporte de cada herramienta entregada. Al cierre de los 6 meses, el plan puede revisarse conforme a la carga real en producción.
+            </p>
+          </div>
+          <div class="policy-item">
+            <span class="policy-title">02 · TRASLADO DE HORAS (ROLLOVER)</span>
+            <p class="policy-text">
+              Hasta un <strong>20% de las horas no utilizadas</strong> en un mes puede trasladarse únicamente al mes inmediato siguiente. Las horas trasladadas vencen al cierre de ese mes y no se acumulan indefinidamente.
+            </p>
+          </div>
+          <div class="policy-item">
+            <span class="policy-title">03 · HORAS ADICIONALES Y CAMBIO DE PLAN</span>
+            <p class="policy-text">
+              Si un mes requiere acelerar un lanzamiento puntual, las horas adicionales se facturan a tarifa preferencial de <strong>USD 00 / hora</strong> solo con aprobación previa por escrito. Puede subir de plan con 15 días de aviso.
+            </p>
+          </div>
+          <div class="policy-item">
+            <span class="policy-title">04 · FACTURACIÓN FLEXIBLE</span>
+            <p class="policy-text">
+              Facturación mensual anticipada dentro de los primeros 5 días de cada mes, con compromiso inicial de 6 meses. El monto puede emitirse en una factura consolidada o distribuirse entre las unidades del grupo según indique el cliente.
+            </p>
+          </div>
+          <div class="policy-item">
+            <span class="policy-title">05 · IMPUESTOS APLICABLES</span>
+            <p class="policy-text">
+              Los montos están expresados en dólares estadounidenses (USD). Indicar si incluyen o están sujetos a impuestos locales aplicables (IVA) conforme a la legislación vigente al momento de facturación.
+            </p>
+          </div>
+          <div class="policy-item">
+            <span class="policy-title">06 · COSTOS DE TERCEROS EXCLUIDOS</span>
+            <p class="policy-text">
+              Dominios, servidores cloud, consumo de APIs de IA o WhatsApp Business, licencias de software, cuentas de Apple Developer / Google Play y hardware se contratan directamente por el cliente; RiftWorks asesora y configura.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>WEARERIFTWORKS.COM</span>
+      <span>RW-P-2026-000 · CONFIDENCIAL</span>
+      <span class="footer-right">
+        <span>04 / 05</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="13" height="13" aria-hidden="true">
+          <path d="M6 6 H26 V32 H21 V58 H6 Z" fill="#1A1A18"></path>
+          <path d="M43 6 H58 V58 H38 V32 H43 Z" fill="#1A1A18"></path>
+        </svg>
+      </span>
+    </footer>
+  </section>
+
+  <!-- ==================== PÁGINA 5: PLAN DE ARRANQUE Y ACEPTACIÓN ==================== -->
+  <section class="page">
+    <div class="page-body">
+      <header class="header-inner">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="126" height="27" role="img" aria-label="RiftWorks">
+          <path d="M6 6 H26 V32 H21 V58 H6 Z" fill="#1A1A18"></path>
+          <path d="M43 6 H58 V58 H38 V32 H43 Z" fill="#1A1A18"></path>
+          <text x="84" y="45" font-family="Archivo, system-ui, sans-serif" font-size="42" font-weight="600" letter-spacing="-1.5" fill="#1A1A18">RiftWorks</text>
+        </svg>
+        <div class="doc-meta">
+          <strong>RW-P-2026-000</strong> · ARRANQUE Y ACEPTACIÓN
+        </div>
+      </header>
+
+      <div>
+        <div class="section-head">
+          <span class="section-label">09 · PLAN DE ARRANQUE (PRIMEROS 30 DÍAS)</span>
+          <span class="section-note">RUTA DE IMPLEMENTACIÓN INICIAL</span>
+        </div>
+        <div class="grid-2">
+          <div class="card card-left-accent">
+            <span class="card-num">SEMANA 01 · ALINEACIÓN</span>
+            <h3>Integración y agenda de diagnóstico</h3>
+            <p class="muted" style="font-size: 12.2px;">
+              Formalización del acuerdo, integración del soporte vigente al nuevo esquema y sesiones iniciales con responsables de cada unidad.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-num">SEMANA 02 · PRIORIZACIÓN</span>
+            <h3>Backlog y estimaciones del trimestre</h3>
+            <p class="muted" style="font-size: 12.2px;">
+              Entrega del inventario de requerimientos, estimación en horas por proyecto y aprobación del orden de ejecución por parte del cliente.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-num">SEMANA 03 · EJECUCIÓN</span>
+            <h3>Arranque de primeros entregables</h3>
+            <p class="muted" style="font-size: 12.2px;">
+              Inicio de construcción de los primeros entregables aprobados y configuración base de las automatizaciones prioritarias.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-num">SEMANA 04 · CIERRE DE MES 1</span>
+            <h3>Demostración y reporte por unidad</h3>
+            <p class="muted" style="font-size: 12.2px;">
+              Presentación de avances funcionales, entrega del primer reporte mensual de horas y validación de prioridades del mes 2.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <span class="section-label">10 · SELECCIÓN DE MODALIDAD Y ACEPTACIÓN</span>
+          <span class="section-note">VIGENCIA HASTA 00 · 00 · 2026</span>
+        </div>
+        <p class="muted" style="font-size: 12.4px; margin-bottom: 12px;">
+          Seleccione la modalidad mensual para iniciar el compromiso de 6 meses. Esta propuesta tiene una vigencia de <strong>15 días calendario</strong> a partir de su fecha de emisión (00 · 00 · 2026).
+        </p>
+
+        <div class="plan-selector">
+          <div class="selector-box">
+            <span class="checkbox-square" aria-hidden="true"></span>
+            <div>
+              <div style="font-weight: 600; font-size: 13px;">Plan Base</div>
+              <div class="mono" style="font-size: 11px; color: var(--ash); margin-top: 2px;">USD 0,000 / MES · 00 HRS</div>
+            </div>
+          </div>
+          <div class="selector-box">
+            <span class="checkbox-square" aria-hidden="true"></span>
+            <div>
+              <div style="font-weight: 600; font-size: 13px;">Plan Crecimiento</div>
+              <div class="mono" style="font-size: 11px; color: var(--ash); margin-top: 2px;">USD 0,000 / MES · 00 HRS</div>
+            </div>
+          </div>
+          <div class="selector-box">
+            <span class="checkbox-square" aria-hidden="true"></span>
+            <div>
+              <div style="font-weight: 600; font-size: 13px;">Plan Acelerado</div>
+              <div class="mono" style="font-size: 11px; color: var(--ash); margin-top: 2px;">USD 0,000 / MES · 000 HRS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sig-grid" style="margin-top: 18px;">
+          <div class="sig-box">
+            <div>
+              <div class="eyebrow-muted">POR RIFTWORKS</div>
+              <div style="font-size: 12.2px; color: var(--ash); margin-top: 6px; line-height: 1.5;">
+                <div>contacto@weareriftworks.com</div>
+                <div class="mono" style="font-size: 11px; margin-top: 2px;">+000 0000 0000</div>
+              </div>
+            </div>
+            <div class="sig-line">
+              <strong style="font-size: 13px;">[Representante RiftWorks]</strong>
+              <span class="eyebrow-muted">REPRESENTANTE · RIFTWORKS</span>
+            </div>
+          </div>
+
+          <div class="sig-box">
+            <div>
+              <div class="eyebrow-muted">ACEPTACIÓN DEL CLIENTE</div>
+              <div style="font-size: 12.2px; color: var(--ash); margin-top: 6px; line-height: 1.5;">
+                <div>[Nombre del Cliente o Grupo Empresarial]</div>
+                <div class="mono" style="font-size: 10.5px; margin-top: 2px;">FECHA: ____ · ____ · 2026</div>
+              </div>
+            </div>
+            <div class="sig-line">
+              <strong style="font-size: 13px;">[Nombre del Cliente]</strong>
+              <span class="eyebrow-muted">CLIENTE · REPRESENTANTE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>WEARERIFTWORKS.COM</span>
+      <span>RW-P-2026-000 · CONFIDENCIAL</span>
+      <span class="footer-right">
+        <span>05 / 05</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="13" height="13" aria-hidden="true">
+          <path d="M6 6 H26 V32 H21 V58 H6 Z" fill="#1A1A18"></path>
+          <path d="M43 6 H58 V58 H38 V32 H43 Z" fill="#1A1A18"></path>
+        </svg>
+      </span>
+    </footer>
+  </section>
+
+</body>
+</html>
